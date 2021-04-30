@@ -42,4 +42,4 @@ Step 3: Update invalidated clocks and feed into queue
         end
 
 ```
-
+In Julia, calling a function from a struct `action![e]` and `next_action[e]` is inherently type unstable, but this is solved through generated functions/unrolling the loop or decision tree.
