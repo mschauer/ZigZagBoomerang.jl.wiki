@@ -14,7 +14,7 @@ Basis are *concurrently* running clocks/alarms `i in 1:d` which show the next ev
 
 This is handled with a priority queue:  Tick times/event times `t` of each clock `i` of events `e` are fed into a priority queue Q.  
 
-On next tick in the queue, say of clock `i` at time `t′, the state `u` gets updated with action `action![e]`, where  `action!` is a table of available actions. The action modifies the state `u`, and informs the engine which times get invalidated by returning a vector of invalidated clock indices.
+On next tick in the queue, say of clock `i` at time `t′`, the state `u` gets updated with action `action![e]`, where  `action!` is a table of available actions. The action modifies the state `u`, and informs the engine which times get invalidated by returning a vector of invalidated clock indices.
 The engine calls for each clock a function computing the next event time and queues them in the queue. 
 
 
