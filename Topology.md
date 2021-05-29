@@ -48,12 +48,12 @@ where by convention `u[j] = χ(u₋₁[j], t₋₁[j], τ)` for `j ∉ I` is imp
 
 ## Event queue and clocks
 
-Deterministic and non-deterministic events are saved in an event queue, and we stipulate that a number of concurrently running clocks (or rather timers) have each exactly one event time in the queue. Thus the queue can be queried to give the number of the next clock and it's time. We partition the clocks into groups, with groups updated jointly (and only the minimum time queued) and into types with each type having a separate handler function.
+Deterministic and non-deterministic events are saved in an event queue, and we stipulate that a number of concurrently running clocks (or rather timers) have each exactly one event time in the queue. Thus the queue can be queried to give the number of the next clock and it's time. We partition the clocks into groups, with groups updated jointly (and only the minimum time queued) and into types with each type having a separate handler function (we often but not necessarily have `k` clocks per coordinate corresponding to `k` handler functions).
 
 Deterministic events are (or behave like) hitting times of subsets of the space.
 The depend on a number of coordinates, and any change in those coordinates needs to trigger a recompilation of the event time.
 
-We keep a list of the coordinates needed to compute the *times* for events of type `a`.
+We keep a list of the coordinates needed to compute the *times* for events of each group.
 
 Non-deterministic events are exponential times with rate  depend on a number of coordinates, but constant rate along the flow in those coordinates, any change in those coordinates needs to trigger a resampling of the event time using the memoryless property of the exponential.
 
