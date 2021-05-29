@@ -44,7 +44,24 @@ The trajectory can be recovered from a list of events times and starting points 
 ```
 (τ, I, ((tᵢ, uᵢ) for i in I))
 ```
-where by convention `u[j] = χ(u₋₁[j], t₋₁[j], τ₋)` for `j ∉ I` is implied by the flow and previously known locations `t₋₁[j], u₋₁[j]`.
+where by convention `u[j] = χ(u₋₁[j], t₋₁[j], τ)` for `j ∉ I` is implied by the flow and previously known locations `t₋₁[j], u₋₁[j]`.
 
-## 
+## Event queue and clocks
+
+Deterministic and non-deterministic events are saved in an event queue, and we stipulate that a number of concurrently running clocks (or rather timers) have each exactly one event time in the queue. Thus the queue can be queried to give the number of the next clock and it's time. We partition the clocks into groups, with groups updated jointly (and only the minimum time queued) and into types with each type having a separate handler function.
+
+Deterministic events are (or behave like) hitting times of subsets of the space.
+The depend on a number of coordinates, and any change in those coordinates needs to trigger a recompilation of the event time.
+
+We keep a list of the coordinates needed to compute the *times* for events of type `a`.
+
+Non-deterministic events are exponential times with rate  depend on a number of coordinates, but constant rate along the flow in those coordinates, any change in those coordinates needs to trigger a resampling of the event time using the memoryless property of the exponential.
+
+In any case, on event time a deterministic or non-deterministic state change happens, which need to trigger a recomputation/resampling of (groups) of event times which are voided by the state change. Always the clock group itself has to be updated as well.
+
+
+
+
+
+
 
