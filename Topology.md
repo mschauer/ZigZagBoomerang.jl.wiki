@@ -67,7 +67,7 @@ The computation of deterministic and random events might require the access of o
 Each event time triggers an action that might change the deterministic flow of the particle. The function `G1: clock → clocks` 
 determines `clocks` that are invalidated if the deterministic flow changes: when the `i`th action is triggered and successfully changes the deterministic flow of the process, the clocks in `G[i]` are invalidated and need to be renewed
 
-For efficiency reasons, we internally also define the function `G2 : clock → coordinate` which is defined as `G2[i] = G.[G1[i]] \ G[i]` and represents the index of all the coordinates whose position needs to be updated for renewing all the invalidated clocks after a successful action G[i] (excluding the coordinates in `G[i]` which are already been updated before performing action `i`)  
+For efficiency reasons, we internally also define the function `G2 : clock → coordinate` which is defined as `G2[i] = G.[G1[i]] \ G[i]` and represents the index of all the coordinates whose position needs to be updated for renewing all the invalidated clocks after the `i`th successful action (excluding the coordinates in `G[i]` which are already been updated before performing action `i`)  
 
 
 
