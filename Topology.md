@@ -69,6 +69,22 @@ determines `clocks` that are invalidated if the deterministic flow changes: when
 
 For efficiency reasons, we internally also define the function `G2 : clock → coordinate` which is defined as `G2[i] = G.[G1[i]] \ G[i]` and represents the index of all the coordinates whose position needs to be updated for renewing all the invalidated clocks after the `i`th successful action (excluding the coordinates in `G[i]` which are already been updated before performing action `i`)  
 
+## Implementation
+
+We need to account for the following:
+
+1.) *Update* the coordinates of the flow needed (in *static* or *dynamic* sense) to compute events.
+2.) Perform events, update coordinates, and recompute self-event-time.
+3.) Recompute event-times if abstract coordinates they (conditionally) depend on changed coordinates.
+
+Possible metaphors: 
+
+Push/active: Actor triggers recomputations of all actors known to depend on coordinates
+Pull/reactive: Actors listen to changes...
+
+
+
+
 
 
 
