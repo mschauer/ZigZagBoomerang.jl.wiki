@@ -55,12 +55,17 @@ The depend on a number of coordinates, and any change in those coordinates needs
 
 We keep a list of the coordinates needed to compute the *times* for events of each group.
 
-Non-deterministic events are exponential times with rate  depend on a number of coordinates, but constant rate along the flow in those coordinates, any change in those coordinates needs to trigger a resampling of the event time using the memoryless property of the exponential.
+Non-deterministic events are exponential times with rate depend on a number of coordinates, but constant rate along the flow in those coordinates, any change in those coordinates needs to trigger a resampling of the event time using the memoryless property of the exponential.
 
 In any case, on event time a deterministic or non-deterministic state change happens, which need to trigger a recomputation/resampling of (groups) of event times which are voided by the state change. Always the clock group itself has to be updated as well.
 
 
+## Local implementation
 
+The computation of deterministic and random events might require the access of only a subset of the state space. For this reason, we introduce the function `G: clocks → coordinates` which is called when it is required to renew a clock time: before computing the `i`th running clocks, the position and velocity of the coordinates in `G[i]` are updated. N.B. `G` might depend on the outcome of a random variable, for example when using Subsampling for simulating a target distribution. 
+
+
+ 
 
 
 
