@@ -62,10 +62,13 @@ In any case, on event time a deterministic or non-deterministic state change hap
 
 ## Local implementation
 
-The computation of deterministic and random events might require the access of only a subset of the state space. For this reason, we introduce the function `G: clocks → coordinates` which is called when it is required to renew a clock time: before computing the `i`th running clocks, the position and velocity of the coordinates in `G[i]` are updated. N.B. `G` might depend on the outcome of a random variable, for example when using Subsampling for simulating a target distribution. 
+The computation of deterministic and random events might require the access of only a subset of the state space. For this reason, we introduce the function `G: clock → coordinates` which is called when it is required to renew a clock time: before computing the `i`th running clocks, the position and velocity of the coordinates in `G[i]` are updated. N.B. `G` might depend on the outcome of a random variable, for example when using Subsampling for simulating a target distribution. 
 
+Each event time triggers an action that might change the deterministic flow of the particle. The function `G1: clock → clocks` 
+determines `clocks` that are invalidated if the deterministic flow changes: when the `i`th action is triggered and successfully changes the deterministic flow of the process, the clocks in `G[i]` are invalidated and need to be renewed
 
- 
+For efficiency reasons, we internally also define the function `G2 : clock → coordinate` which is defined as `G2[i] = G.[G1[i]] \ G[i]` and represents the index of all the coordinates whose position needs to be updated for renewing all the invalidated clocks after a successful action G[i] (excluding the coordinates in `G[i]` which are already been updated before performing action `i`)  
+
 
 
 
